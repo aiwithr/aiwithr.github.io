@@ -7,7 +7,7 @@ categories: articles
 lang: en
 locale: en_US
 alternate_bn: /articles/local-video-editing-guide-bn/
-excerpt: "A complete local video editing workflow on your own PC using FFmpeg, Whisper, HyperFrames, Python, and an AI agent — without opening a heavy GUI editor and spending minimal tokens."
+excerpt: "Local video editing on your own PC with an AI agent and minimal tokens."
 tags: ["Video Editing", "AI Agent", "FFmpeg", "Whisper", "HyperFrames", "Python", "Local AI"]
 image:
   feature:

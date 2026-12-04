@@ -5,7 +5,7 @@ date: 2026-12-04T12:00:00+06:00
 modified: 2026-12-04T22:00:00+06:00
 categories: articles
 alternate_en: /articles/local-video-editing-guide/
-excerpt: "কোনো ভারী ভিডিও এডিটর না খুলেই নিজের পিসিতে FFmpeg, Whisper, HyperFrames, Python ও এআই এজেন্ট দিয়ে কম টোকেনে সম্পূর্ণ ভিডিও এডিটিং ওয়ার্কফ্লো।"
+excerpt: "এডিটর ছাড়াই নিজের পিসিতে এআই এজেন্ট দিয়ে ভিডিও এডিটিং গাইড।"
 tags: ["ভিডিও এডিটিং", "এআই এজেন্ট", "FFmpeg", "Whisper", "HyperFrames", "Python", "লোকাল এআই"]
 image:
   feature:
