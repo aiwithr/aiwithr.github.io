@@ -2,7 +2,7 @@
 layout: article
 title: "Answers to Big Questions"
 date: 2014-05-30T11:39:03-04:00
-modified: 2026-10-16T12:00:00+06:00
+modified: 2026-12-04T22:50:00+06:00
 excerpt: "Long-form essays and answers to fundamental questions on intelligent systems, practical machine learning, career mindsets, and engineering."
 lang: en
 locale: en_US
@@ -118,6 +118,21 @@ Key takeaways:
 ---
 
 ## Hands-on Engineering & Systems
+
+### Video Editing Without a Video Editor: Do It All on Your Own PC with an AI Agent (and Spend Few Tokens)
+*Full English guide:* [Video Editing Without a Video Editor](https://aiwithr.github.io/articles/local-video-editing-guide/) | *Bangla guide:* [এডিটর ছাড়াই ভিডিও এডিটিং: নিজের পিসিতে এআই এজেন্ট দিয়ে পুরো কাজ, কম টোকেনে](https://aiwithr.github.io/articles/local-video-editing-guide-bn/)  
+*Published: December 4, 2026*
+
+A complete, step-by-step local video production pipeline on your own PC — replacing heavy GUI editors with FFmpeg, Whisper, HyperFrames, Python, and any AI agent harness while keeping token usage minimal.
+
+Key takeaways:
+- **To the AI, the timeline is the transcript**: How three-clock synchronization (`camera`, `WAV`, and `output` clocks) and 5–12s pause-cut Whisper chunks keep non-Latin speech and card timing accurate within milliseconds.
+- **Zero-token local heavy lifting**: Run A/V sync, transcription, color grading, transparent WebM card renders, RAQM complex-script PNG subtitles, and hardware encoding locally while spending tokens only on text cleanup and card planning.
+- Includes complete copy-paste Python scripts (`sync.py`, `transcribe.py`, `subs_to_png.py`, `render.py`) and real-world troubleshooting lessons.
+
+[Read the full guide (English) →](https://aiwithr.github.io/articles/local-video-editing-guide/) · [Read in Bangla →](https://aiwithr.github.io/articles/local-video-editing-guide-bn/)
+
+---
 
 ### Windows 10, NVIDIA GPU, TensorFlow, Miniconda, CUDA Toolkit & cuDNN Installation Guide
 *Original Bangla article:* [উইন্ডোজ ১০, এনভিডিয়া জিপিইউ, টেন্সরফ্লো, মিনিকন্ডা, কুডা টুলকিট, কুডএনএন ইনস্টলেশন](https://aiwithr.github.io/articles/gpu-cuda/)  
