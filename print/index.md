@@ -2,7 +2,7 @@
 layout: article
 title: "সংবাদপত্রে প্রকাশিত কলাম ও মতামত"
 date: 2025-02-04T13:57:25-05:00
-modified: 2026-11-06T19:30:00+06:00
+modified: 2026-12-06T11:30:00+06:00
 excerpt: "জাতীয় ও আন্তর্জাতিক সংবাদমাধ্যমে রকিবুল হাসানের কলাম ও প্রবন্ধ — প্রথম আলো, দ্য ডেইলি স্টার, বিডিনিউজ২৪ সহ শীর্ষ প্রকাশনার সংকলন।"
 tags: []
 image:
@@ -111,6 +111,7 @@ share: true
 | ০৬ | [Is NEIR a surveillance tool?](https://www.thedailystar.net/business/news/neir-surveillance-tool-4073361) | The Daily Star |
 | ০৭ | [NEIR rollout triggers network issues, NID mismatches](https://www.thedailystar.net/news/bangladesh/news/neir-rollout-triggers-network-issues-nid-mismatches-4071741) | The Daily Star |
 | ০৮ | [BTRC unveils guideline on telecom infrastructure sharing](https://archive.thedailystar.net/newDesign/cache/cached-news-details-53940.html) | The Daily Star (আর্কাইভ) |
+| ০৯ | [২০৩০ সালের মধ্যে ১০ হাজার সফটওয়্যার টেস্টিং প্রকৌশলী তৈরির লক্ষ্য](https://www.prothomalo.com/technology/e5of1l49ez) | প্রথম আলো |
 
 ---
 
