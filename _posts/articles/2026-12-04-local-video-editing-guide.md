@@ -2,13 +2,13 @@
 layout: article
 title: "Video Editing Without a Video Editor: Do It All on Your Own PC with an AI Agent (and Spend Few Tokens)"
 date: 2026-12-04T11:59:00+06:00
-modified: 2026-12-04T22:00:00+06:00
+modified: 2026-12-12T11:10:00+06:00
 categories: articles
 lang: en
 locale: en_US
 alternate_bn: /articles/local-video-editing-guide-bn/
 excerpt: "Local video editing on your own PC with an AI agent and minimal tokens."
-tags: ["Video Editing", "AI Agent", "FFmpeg", "Whisper", "HyperFrames", "Python", "Local AI"]
+tags: ["Video Editing", "AI Agent", "FFmpeg", "Whisper", "HyperFrames", "GSAP", "Google Antigravity", "Python", "Local AI"]
 image:
   feature:
   teaser: local-video-editing-en-teaser.jpg
@@ -134,14 +134,16 @@ To move a card by a second, change the number in `cards.json` and render a 15 s 
 
 ## 3. What you need
 
-| Tool | What it does here | Install (Windows) |
+| Tool | What it does here | Install (Windows 11) |
 |---|---|---|
-| **FFmpeg** | Sync analysis, grading, compositing, encoding | `winget install Gyan.FFmpeg`, or unzip the gyan.dev build and add `bin` to PATH |
-| **Node.js + HyperFrames** | Renders animated cards (HTML/CSS/GSAP) as **transparent video** | Install Node LTS, then `npx hyperframes@0.10.4 doctor` |
+| **FFmpeg + FFprobe** | Sync analysis, duration probing, grading, compositing, encoding | `winget install Gyan.FFmpeg`, restart PowerShell, then check both `ffmpeg -version` and `ffprobe -version` |
+| **Node.js (v22+) + HyperFrames** | Scrubs GSAP timelines frame by frame in headless Chromium and renders animated HTML/CSS cards | `winget install OpenJS.NodeJS.LTS`, restart PowerShell (`node -v`, `npm -v`), then `npx hyperframes init` |
 | **Python 3** + `numpy`, `Pillow` | Sync math, subtitle images | `pip install numpy pillow` |
 | **Whisper** via `faster-whisper` | Transcription (CPU, or NVIDIA GPU) | `pip install faster-whisper` |
 | *(Optional)* **OpenVINO** | Whisper on an **Intel** iGPU (Iris Xe / Arc) | `pip install openvino-genai` |
-| An **agent harness** | Writes and fixes scripts, cleans the script, plans cards | Claude Code, Antigravity, OpenCode, Command Code, … |
+| An **agent harness** | Writes and fixes scripts, cleans the script, plans cards | Google Antigravity, Claude Code, OpenCode, Command Code, … |
+
+**Zero-cost option with Google Antigravity:** if you install the **Google Antigravity** desktop IDE and sign in with a standard personal Google account, it activates the `$0` Individual plan with a weekly quota. Set the model dropdown to **Gemini 4 Hydrogen** (the primary free-tier model) and you can run this entire workflow at zero cost.
 
 macOS and Linux work the same way. Install with Homebrew or apt, and use `whisper.cpp` (Metal) on Apple Silicon if you prefer.
 
@@ -151,6 +153,18 @@ macOS and Linux work the same way. Install with Homebrew or apt, and use `whispe
 $env:HF_HOME = "D:\AI-models\hf_cache"
 $env:PIP_CACHE_DIR = "D:\AI-models\pip_cache"
 ```
+
+### Initializing HyperFrames & real-world setup gotchas
+
+When you initialize a new HyperFrames project inside your workspace (`Ctrl + ~` in Antigravity, then `npx hyperframes init`), pick a descriptive project name and select the **Blank** template. That gives you a clean `index.html` canvas with no leftover demo graphics for the agent to delete or rewrite.
+
+Five things caught us out in real runs during setup—keep these in mind:
+
+- **Open the newly created subfolder (`File > Open Folder`):** `npx hyperframes init` creates a brand-new subfolder named after your project (for example, `D:\Projects\website-to-video`) and immediately starts the local preview server (`http://localhost:3002`). Right away, click **File > Open Folder** and open that specific subfolder so the agent sees `index.html`, `AGENTS.md`, and `hyperframes.json` directly at the workspace root.
+- **Never press `Ctrl + C` just to run another command:** Because `npx hyperframes init` (and `npx hyperframes preview`) runs a live-reload server in that terminal tab, pressing `Ctrl + C` kills your preview. Click the **`+` (New Terminal)** button (`Ctrl + Shift + ~`) to open a second terminal tab for `lint`, `check`, and `render` commands while keeping the preview alive.
+- **Website-to-video skill names (`style-sampling`, not `website-to-hyperframes`):** There is no separate skill called `website-to-hyperframes`. Running `npx hyperframes init` already installs `hyperframes`, `hyperframes-cli`, and `style-sampling`. When turning a live webpage into a video, tell your agent to use **`style-sampling`** and **`hyperframes`** alongside `npx hyperframes capture <url>`.
+- **PowerShell GitHub URL parsing:** If you ever add extra skills from GitHub in Windows PowerShell, use the short `owner/repo` form (`npx skills add heygen-com/hyperframes`) instead of a full `https://github.com/...` URL, which PowerShell can truncate or misparse.
+- **Call your footage "video", never "B-roll":** When prompting the agent to place a title card or lower third over your primary footage, call the file a **"video"** or **"main video clip"**—never **"B-roll."** In editing parlance, B-roll means secondary cutaway footage layered *over* a main track; calling your main clip B-roll can trick the agent into shrinking it into a picture-in-picture box or lowering its opacity.
 
 ---
 
@@ -346,21 +360,31 @@ ffmpeg -i assets\src.png -vf "hqdn3d=1.5:1.5:3:3,curves=all='0/0.03 0.25/0.31 0.
 
 Open them yourself, pick one, and paste its filter string into `SETTINGS.md` as `GRADE`.
 
-### Step 6: Build the cards in HyperFrames *(agent writes once, you render)*
+### Step 6: Build the cards in HyperFrames *(agent writes once, you preview and render)*
 
-A HyperFrames card is a small web page: HTML + CSS + a paused GSAP timeline, with a **transparent background**. HyperFrames renders it to a **WebM with alpha**, and FFmpeg overlays that on your video.
+A HyperFrames card is a small web page: HTML + CSS + a paused GSAP timeline, with a **transparent background**. HyperFrames opens it in headless Chromium, scrubs the GSAP playhead frame by frame, and renders a **WebM with alpha** (or transparent ProRes MOV) that FFmpeg overlays onto your video.
+
+#### Five strict GSAP rules for glitch-free rendering
+
+HyperFrames doesn't record animations playing in real time; it seeks directly to exact frame timestamps (`0.000s`, `0.033s`, `0.066s`). Follow these five rules so frames never stick or flicker:
+
+1. **Create a paused timeline:** Always initialize with `gsap.timeline({ paused: true })`. HyperFrames owns the playhead.
+2. **Register on `window.__timelines`:** Initialize `window.__timelines = window.__timelines || {};` and attach `window.__timelines.<compositionId> = tl;` so the renderer can scrub it.
+3. **Use `.fromTo()` explicitly:** Because the previewer and renderer jump backward and forward across frames, `.fromTo()` guarantees exact start and end states on every seek (whereas `.from()` can glitch when scrubbed out of order).
+4. **Animate GPU-friendly properties only:** Stick to `x`, `y`, `scale`, `scaleY`, `rotation`, and `opacity`. Avoid animating layout properties like `top`, `left`, `width`, or `height`.
+5. **Keep everything deterministic:** Never use `Math.random()`, `Date.now()`, or CSS `@keyframes`. The same timestamp must produce the exact same pixels every time.
 
 Ask the agent **once** for a generator script (e.g. `make_cards.py`) that writes one HyperFrames project per row of your card plan. After that, new cards cost no tokens: you edit `cards.json` and re-run the generator.
 
-Minimal card (`cards\my-card\index.html`):
+Minimal point card (`cards\my-card\index.html`):
 
 ```html
 <!doctype html>
 <html><head><meta charset="UTF-8">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
   @font-face { font-family: "Body"; src: url("fonts/YourFont-Bold.ttf"); }
-  html, body { width:1920px; height:1080px; margin:0; background:transparent; }
+  html, body { width:1920px; height:1080px; margin:0; background:transparent; overflow:hidden; }
   #card { position:absolute; left:1110px; top:250px; color:#fff; font:700 84px/1.3 "Body";
           text-shadow:0 3px 14px rgba(10,40,110,.75); }
   #chip { display:inline-block; background:#2D7BEA; font-size:32px; padding:6px 20px; }
@@ -373,22 +397,68 @@ Minimal card (`cards\my-card\index.html`):
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  tl.from("#chip", { x: -40, opacity: 0, duration: 0.55, ease: "expo.out" }, 0.1);
-  tl.from(".ln",  { y: 34, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.22);
-  tl.to("#card",  { x: 60, opacity: 0, duration: 0.55, ease: "power2.in" }, 5.4);
-  window.__timelines["main"] = tl; tl.seek(0);
+  tl.fromTo("#chip", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.1)
+    .fromTo(".ln",   { y: 34, opacity: 0 },  { y: 0, opacity: 1, duration: 0.70, ease: "power3.out" }, 0.22)
+    .to("#card",     { x: 60, opacity: 0, duration: 0.55, ease: "power2.in" }, 5.4);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
 </script>
 </body></html>
 ```
 
-Then **you** run:
+Need a clean **transparent lower-third** or **staggered data callout cards**? The same `.fromTo()` pattern scales cleanly—for example, a lower-third overlay (`index.html`):
+
+```html
+<div id="stage" data-composition-id="lowerThird" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+  <div class="lower-third" style="position:absolute; bottom:120px; left:100px; display:flex; overflow:hidden;">
+    <div id="bar" style="width:12px; background:#00d2ff; transform-origin:bottom;"></div>
+    <div id="box" style="background:rgba(15,23,42,0.92); padding:20px 36px; color:#fff;">
+      <h1 id="title" style="font-size:42px; margin:0;">Bangladesh GovTech</h1>
+      <p id="subtitle" style="font-size:24px; color:#94a3b8; margin:6px 0 0;">Digital Public Infrastructure</p>
+    </div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bar", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power3.out" }, 0)
+    .fromTo("#box", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.2)
+    .fromTo(["#title", "#subtitle"], { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 0.35)
+    .to(".lower-third", { y: 30, opacity: 0, duration: 0.5, ease: "power2.in" }, 4.2);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.lowerThird = tl;
+</script>
+```
+
+#### Two prompts that work reliably
+
+- **Overlaying cards onto an existing clip** (remember: call it `"video"`, not `"B-roll"`):
+  > *"I have a 1920x1080 video file at `assets/main-video.mp4`. Using HyperFrames and GSAP, place this video full-screen as the base layer and add two animated graphics on top: (1) Title Card (`0.0s` to `3.5s`) centered with a subtle dark backdrop blur, animating in at `0.3s` and fading out by `3.5s`; (2) Lower-Third Card (`4.0s` to `9.0s`) bottom-left with a dark navy bar and teal accent line. Follow all HyperFrames GSAP rules (paused timelines on `window.__timelines`, explicit `fromTo`, and HyperFrames data attributes for video playback). Run `npx hyperframes check` when finished."*
+- **Turning a live website into a promo/explainer clip:**
+  > *"Use the `style-sampling` and `hyperframes` skills to turn `https://your-website-url.com` into a 25-second, 1920x1080 video inside this project. First run `npx hyperframes capture https://your-website-url.com` to extract real screenshots, brand colors, fonts, and logos. Show me the text storyboard and script first so I can approve the shots before you write any HTML/GSAP code."*
+
+#### Fine-tune visually in the browser preview (`0 tokens`)
+
+When you run `npx hyperframes preview` and open `http://localhost:3002`, HyperFrames opens an interactive **Studio editor** in your browser—not just a passive player. Every adjustment writes directly back to your local HTML/CSS/JS files and hot-reloads without spending a single AI token:
+
+1. **Move elements on the canvas (`V`):** Click any text block, card, or media layer in the viewfinder to drag or resize it on screen.
+2. **Right-hand inspector panels:** Adjust typography, colors, spacing, and opacity in **Design**; reorder `z-index` or lock the base video in **Layers**; tweak exposed theme colors or strings in **Variables**; add backdrop blur in **Blur & Effects**.
+3. **Bottom timeline:** Drag clip edges to trim start/end times, split at the playhead, slide overlays horizontally, or adjust audio volume and fades.
+4. **Left Code/Files panel:** Edit GSAP durations, easing curves, or text directly and save for instant canvas updates.
+5. **Renders panel:** Configure container format (`WebM`, `MP4`, or transparent `MOV`), resolution, FPS, and quality visually if you prefer clicking Export over the CLI.
+
+#### Validate and render from your second terminal tab
+
+Once the card looks right, run `lint` and `check` (to catch missing timeline registrations or layout/contrast warnings), then render:
 
 ```powershell
 cd D:\MyVideo\cards
-npx hyperframes@0.10.4 lint my-card
-npx hyperframes@0.10.4 snapshot my-card --at 2.5 --no-end     # one PNG still to check the design
-npx hyperframes@0.10.4 render my-card --format webm --fps 30 --quality delivery --workers 2 -o renders\my-card.webm
+npx hyperframes lint my-card
+npx hyperframes check my-card
+npx hyperframes snapshot my-card --at 2.5 --no-end     # one PNG still to check the design
+npx hyperframes render my-card --format webm --fps 30 --quality delivery --workers 2 -o renders\my-card.webm
 ```
+
+*(If you are exporting standalone scenes or dropping overlays into an external NLE instead of our `render.py` WebM pipeline, you can also render a standard H.264 file with `npx hyperframes render --quality high --output final-video.mp4`, a specific file with `npx hyperframes render cards.html --quality high --output cards.mp4`, or an Apple ProRes 4444 alpha overlay with `npx hyperframes render --transparent --output overlay.mov`.)*
 
 **Design defaults that hold up on 16:9 YouTube and Facebook:**
 - Point card headline about 84 px, label 32 px, on the side of the frame away from your face.
@@ -540,8 +610,9 @@ Checklist:
 4. **Summaries, not logs.** FFmpeg and Whisper print a lot. Ask for `-v error`, `| tail -5`, or a one-line summary.
 5. **Small images only.** Show the agent a 4×4 contact sheet, not full frames, and never a video.
 6. **Preview before you commit.** Check the first 60 s of the transcript, 15–30 s video proofs, and one still per card design. Catching a mistake early is the biggest saving of all.
-7. **Right model for the job** (OpenRouter makes this easy): a cheaper, fast model for mechanical edits and script fixes; a stronger model for cleaning a messy non‑English transcript.
-8. **Fix small things by hand.** A typo in the script or a card position is faster to change in the file than to explain.
+7. **Right model for the job** (OpenRouter and Antigravity both make this easy): use a free or fast model (like Gemini 4 Hydrogen on Antigravity's `$0` tier) for HTML/GSAP cards and mechanical script fixes; save heavyweight frontier models for cleaning messy non‑English transcripts.
+8. **Fix small things by hand or in the `localhost:3002` previewer.** Nudging a card's position, font size, or duration in the HyperFrames browser editor (or fixing a typo directly in `script.md`) costs zero tokens and is faster than explaining it in chat.
+9. **Approve text storyboards before generating animation code, and build scene by scene.** For multi-scene or website-to-video projects, make the agent show a plain-text storyboard first so you never burn quota on rejected scenes—and keep each 5–8 s graphic in its own small HTML file (`scene1.html`, `scene2.html`) instead of one giant single-file timeline.
 
 ---
 
@@ -559,6 +630,11 @@ Checklist:
 | Sync drifts by a few ms over the video | Camera and recorder clocks differ slightly | Under ~2 ms is invisible; never resample your mastered WAV to "fix" it |
 | CPU at 100%, GPU idle | Your Whisper build doesn't use your GPU | NVIDIA: `device="cuda"`; Intel: OpenVINO; Mac: whisper.cpp |
 | CPU busy even when your job is on the GPU | Antivirus scanning newly downloaded models | Wait for the scan to finish |
+| Agent can't see `index.html` or `hyperframes.json` after `init` | `npx hyperframes init` created a new project subfolder | Click **File > Open Folder** and open that subfolder directly |
+| Preview at `localhost:3002` died when you ran a CLI command | Pressed `Ctrl + C` inside the preview server terminal | Keep preview running; open a second terminal tab (`+` or `Ctrl + Shift + ~`) |
+| Main video shrank into a small box or turned semi-transparent | Prompt referred to the main footage as `"B-roll"` | Call primary footage `"video"` or `"main video clip"` in prompts |
+| Card elements flicker, stick, or jump out of place in renders | Used GSAP `.from()`, CSS `@keyframes`, or `Math.random()` | Use deterministic GSAP `.fromTo()` on a `{ paused: true }` timeline |
+| `website-to-hyperframes` not found, or PowerShell breaks GitHub skill URL | Skill is named `style-sampling`; PowerShell truncates full URLs | Use `style-sampling` + `npx hyperframes capture <url>`; add skills via `npx skills add heygen-com/hyperframes` |
 
 ---
 
