@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Audiophile Chain (30s Demo)</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    #gear-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .gear-card {
+      position: absolute; top: 6%; right: 4%; width: 54%;
+      padding: 34px 44px;
+      background: linear-gradient(135deg, #001f5c, #0047ab);
+      border-left: 12px solid #f1f5f9; border-bottom: 4px solid #38bdf8;
+      clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+      box-shadow: 0 18px 40px rgba(0, 35, 102, 0.55);
+      color: #fff; font-size: 54px; font-weight: 800; line-height: 1.2; text-align: center;
+      opacity: 0; z-index: 10;
+    }
+
+    .subtitle {
+      position: absolute; bottom: 7%; left: 6%; width: 88%;
+      padding: 24px 36px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(0, 26, 77, 0.94), rgba(0, 71, 171, 0.92));
+      border-left: 10px solid #f1f5f9; border-bottom: 3px solid #38bdf8;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      color: #fff; font-size: 48px; font-weight: 700; text-align: center; line-height: 1.3;
+      opacity: 0; z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+    <!-- Track 0: 30s Main Video -->
+    <video id="gear-video" class="clip" src="./assets/audiophile-chain.mp4" data-start="0" data-duration="30" data-track-index="0" data-has-audio="true" playsinline></video>
+
+    <!-- Track 1: 3 Upper-Right Gear Cards -->
+    <div id="card-1" class="clip gear-card" data-start="0" data-duration="11.34" data-track-index="1">Aiwa Walkman &amp; Cassette</div>
+    <div id="card-2" class="clip gear-card" data-start="11.34" data-duration="13.26" data-track-index="1">Chord Mojo DAC</div>
+    <div id="card-3" class="clip gear-card" data-start="24.60" data-duration="5.40" data-track-index="1">Optical Toslink Connector</div>
+
+    <!-- Track 2: Bottom Subtitles -->
+    <div id="sub-1" class="clip subtitle" data-start="0" data-duration="4.32" data-track-index="2">I've been listening to music all my life, so this is the first thing.</div>
+    <div id="sub-2" class="clip subtitle" data-start="4.32" data-duration="7.02" data-track-index="2">I started, I think this is the second one, so this is the Aiwa and it is almost 40</div>
+    <div id="sub-3" class="clip subtitle" data-start="11.34" data-duration="6.36" data-track-index="2">years old, so it has a cassette and obviously the cassette I was</div>
+    <div id="sub-4" class="clip subtitle" data-start="17.70" data-duration="6.90" data-track-index="2">listening to. And also I need a cleaner transport so I also use this</div>
+    <div id="sub-5" class="clip subtitle" data-start="24.60" data-duration="5.16" data-track-index="2">Chord Mojo, and this Chord Mojo has got an optical connector.</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines = { root: tl };
+
+    document.querySelectorAll('.gear-card, .subtitle').forEach((el) => {
+      const start = parseFloat(el.dataset.start);
+      const dur = parseFloat(el.dataset.duration);
+      const fade = Math.min(0.3, dur / 3);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: fade }, start);
+      tl.to(el, { opacity: 0, duration: fade }, start + dur - fade);
+    });
+  </script>
+</body>
+</html>
