@@ -2,7 +2,7 @@
 layout: article
 title: "লোকাল এআই দিয়ে ভিডিও বানানোর সহজ গাইড: Whisper + Gemma 4 E2B + HyperFrames (৩০ সেকেন্ডের ডেমো)"
 date: 2026-12-17T08:00:00+06:00
-modified: 2026-12-17T09:16:00+06:00
+modified: 2026-12-19T00:25:00+06:00
 categories: articles
 excerpt: "অফলাইনে ২ বিলিয়নের Gemma 4, Whisper ও HyperFrames দিয়ে ভিডিও বানানোর গাইড।"
 tags:
@@ -43,6 +43,10 @@ image:
 ![Local AI Video Pipeline Workflow]({{ site.url }}/images/audiophile-video-tutorial/workflow-pipeline.jpg)
 
 সহজ কথায় পুরো কাজটি ৫টি ছোট ধাপে হয়: প্রথমে আপনার ফোনে রেকর্ড করা ৩০ সেকেন্ডের ভিডিও (`MP4`) থেকে **FFmpeg** দিয়ে অডিও (`WAV`) আলাদা করা হয়। এরপর অফলাইন **Whisper** সেই অডিও শুনে সময়সহ ইংরেজি লেখা (`SRT`) বানায়। সেই `SRT` ফাইলটি **LM Studio**-তে থাকা ছোট **Gemma 4 E2B** মডেলকে দিলে সে অ্যানিমেটেড কার্ড ও সাবটাইটেলের **HTML** কোড লিখে দেয়, আর সবশেষে **HyperFrames** সেই কোডটিকে ভিডিওর ওপর বসিয়ে ফাইনাল **MP4** বানিয়ে দেয়।
+
+পুরো প্রক্রিয়াটি হাতে-কলমে ভিডিওতে দেখতে পারেন নিচে:
+
+<iframe width="560" height="315" src="//www.youtube.com/embed/ZLtDlC7Ab2w" title="Local AI for Video Editing | বাংলা" frameborder="0" allowfullscreen> </iframe>
 
 ## কেন ১৬ জিবি শেয়ার্ড র‍্যামে Gemma 4 E2B সেরা পছন্দ
 
