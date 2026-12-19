@@ -7,8 +7,8 @@ excerpt: "যদি পাইথন দিয়ে শুরু করতে চ�
 tags: []
 image:
   feature:
-  teaser:
-  thumb:
+  teaser: article-python-crash-course-teaser.jpg
+  thumb: article-python-crash-course-teaser.jpg
 date: 2020-01-15T22:08:14-05:00
 ---
 {% include toc.html %}

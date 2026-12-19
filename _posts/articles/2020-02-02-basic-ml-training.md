@@ -7,8 +7,8 @@ excerpt: "নতুন কোর্স, বেসিক মেশিন লা�
 tags: []
 image:
   feature:
-  teaser:
-  thumb:
+  teaser: article-basic-ml-training-teaser.jpg
+  thumb: article-basic-ml-training-teaser.jpg
 date: 2020-02-02T09:08:14-05:00
 ---
 

@@ -7,8 +7,8 @@ excerpt: "DS / ML সাইডে মোটামুটি ভাল পজি�
 tags: []
 image:
   feature:
-  teaser:
-  thumb:
+  teaser: article-problem-solving-teaser.jpg
+  thumb: article-problem-solving-teaser.jpg
 date: 2021-03-29T20:09:10-05:00
 ---
 

@@ -7,8 +7,8 @@ excerpt: "নীতিনির্ধারণী কৃত্রিম বু�
 tags: []
 image:
   feature:
-  teaser:
-  thumb:
+  teaser: article-ml-policy-makers-teaser.jpg
+  thumb: article-ml-policy-makers-teaser.jpg
 date: 2020-03-02T09:44:20-04:00
 ---
 "নীতিনির্ধারণী কৃত্রিম বুদ্ধিমত্তা ফ্রেমওয়ার্ক" এর ট্রেনিং প্রোগ্রাম

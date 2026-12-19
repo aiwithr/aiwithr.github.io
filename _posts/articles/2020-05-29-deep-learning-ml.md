@@ -7,8 +7,8 @@ excerpt: "কিভাবে ডিপ লার্নিং শিখবো, �
 tags: []
 image:
   feature:
-  teaser:
-  thumb:
+  teaser: article-deep-learning-ml-teaser.jpg
+  thumb: article-deep-learning-ml-teaser.jpg
 date: 2020-05-29T22:08:14-05:00
 ---
 
