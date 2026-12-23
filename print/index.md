@@ -2,7 +2,7 @@
 layout: article
 title: "সংবাদপত্রে প্রকাশিত কলাম ও মতামত"
 date: 2025-02-04T13:57:25-05:00
-modified: 2026-12-06T11:30:00+06:00
+modified: 2026-12-23T17:12:00+06:00
 excerpt: "জাতীয় ও আন্তর্জাতিক সংবাদমাধ্যমে রকিবুল হাসানের কলাম ও প্রবন্ধ — প্রথম আলো, দ্য ডেইলি স্টার, বিডিনিউজ২৪ সহ শীর্ষ প্রকাশনার সংকলন।"
 tags: []
 image:
@@ -16,7 +16,7 @@ share: true
 {: .notice}
 
 <div class="toc-pills" style="margin: 1.5em 0; display: flex; flex-wrap: wrap; gap: 8px;">
-  <a href="#prothom-alo" class="btn" style="text-decoration: none; padding: 6px 14px; border-radius: 20px; font-weight: 700;">📰 প্রথম আলো (২৩)</a>
+  <a href="#prothom-alo" class="btn" style="text-decoration: none; padding: 6px 14px; border-radius: 20px; font-weight: 700;">📰 প্রথম আলো (২৪)</a>
   <a href="#daily-star" class="btn" style="text-decoration: none; padding: 6px 14px; border-radius: 20px; font-weight: 700;">⭐ দ্য ডেইলি স্টার (১৭)</a>
   <a href="#bdnews24" class="btn" style="text-decoration: none; padding: 6px 14px; border-radius: 20px; font-weight: 700;">🌐 বিডিনিউজ২৪ (৬)</a>
   <a href="#other-media" class="btn" style="text-decoration: none; padding: 6px 14px; border-radius: 20px; font-weight: 700;">📑 অন্যান্য ও কমেন্ট্রি</a>
@@ -53,6 +53,7 @@ share: true
 | ২১ | [মানবিক রাষ্ট্রের শুরু কোথায়](https://www.prothomalo.com/opinion/column/u41epwd1ci) | পাবলিক পলিসি ও মানবিক শাসন |
 | ২২ | [আইএসপি: স্কেলে টিকে থাকার লড়াই](https://www.prothomalo.com/opinion/column/w0ju7yiquv) | ইন্টারনেট সার্ভিস প্রোভাইডার ইকোনমিক্স |
 | ২৩ | [চ্যাটজিপিটি কি আমাদের চিন্তা আটকে দিচ্ছে?](https://www.prothomalo.com/opinion/column/dujd019bld) | এলএলএম ও চিন্তাশক্তি |
+| ২৪ | [সাইবার নিরাপত্তা: সরকার কেন 'সার্ভার' চালাবে](https://www.prothomalo.com/opinion/column/8fc0t5gzn8) | সাইবার নিরাপত্তা ও ডিজিটাল গভর্নেন্স |
 
 ---
 
